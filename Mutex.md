@@ -32,18 +32,18 @@ The destructor is similar to the constructor as it just destructs the underlying
 
 This function locks the underlying [std::mutex](https://en.cppreference.com/w/cpp/thread/mutex.html). This is used to start a synchronization sensitive section. 
 
-Be careful as this function is not guaranteed to return in a short time, as it has to wait until other synchronization sensitive sections entered before this point was reached must first finish by using the [unlock](##unlock) function. 
+Be careful as this function is not guaranteed to return in a short time, as it has to wait until other synchronization sensitive sections entered before this point was reached must first finish by using the [unlock](#unlock) function. 
 
 ## unlock
 
 This function unlocks the underlying [std::mutex](https://en.cppreference.com/w/cpp/thread/mutex/unlock.html). This is used to end a synchronization sensitive section. 
 
-In contrast to the [lock](##lock) function, this function, this function is guaranteed to return quickly. 
+In contrast to the [lock](#lock) function, this function, this function is guaranteed to return quickly. 
 
 ## try_lock
 
 This function MAY lock the underlying [std::mutex](https://en.cppreference.com/w/cpp/thread/mutex/try_lock.html). In contrast to the [lock]
-(##lock) function, this function will return immediately. It will return `true` if the mutex was locked successfully and `false` if the mutex is currently locked. 
+(#lock) function, this function will return immediately. It will return `true` if the mutex was locked successfully and `false` if the mutex is currently locked. 
 
 ## C functions
 
@@ -51,22 +51,22 @@ The C functions can directly mapped to the C++ functions. In contrast to the C++
 
 ## mutex_Create
 
-This function creates a new mutex. It returns a pointer to the created structure. Since the size of the mutex may change, the mutex is created on the heap and storage on the stack is not recommended. It is the same as the [Constructor](##Constructor) or the [std::mutex Constructor](https://en.cppreference.com/w/cpp/thread/mutex/mutex.html).
+This function creates a new mutex. It returns a pointer to the created structure. Since the size of the mutex may change, the mutex is created on the heap and storage on the stack is not recommended. It is the same as the [Constructor](#Constructor) or the [std::mutex Constructor](https://en.cppreference.com/w/cpp/thread/mutex/mutex.html).
 
 ## mutex_Destroy
 
-This function deletes an already existing mutex and returns the memory used for it to the operating system. This function takes in a pointer to a mutex object. This internally calls the [Destructor](##Destructor) of the mutex class and the [std::mutex Destructor](https://en.cppreference.com/w/cpp/thread/mutex/~mutex.html).
+This function deletes an already existing mutex and returns the memory used for it to the operating system. This function takes in a pointer to a mutex object. This internally calls the [Destructor](#Destructor) of the mutex class and the [std::mutex Destructor](https://en.cppreference.com/w/cpp/thread/mutex/~mutex.html).
 
 Warning: The pointer given to the function will be deleted and invalidated. DO NOT free the pointer on your own. 
 
 ## mutex_Lock
 
-This function calls the [lock](##lock) function on the mutex object to lock the mutex. See the [lock](##lock) function for more info. 
+This function calls the [lock](##lock) function on the mutex object to lock the mutex. See the [lock](#lock) function for more info. 
 
 ## mutex_Unlock
 
-This function calls the [unlock](##unlock) function on the mutex object to unlock the mutex. See the [unlock](##unlock) function for more info. 
+This function calls the [unlock](##unlock) function on the mutex object to unlock the mutex. See the [unlock](#unlock) function for more info. 
 
 ## mutex_Try_lock
 
-This function calls the [try_lock](##try_lock) function on the mutex object to try to lock the mutex. See the [try_lock](##try_lock) function for more info. 
+This function calls the [try_lock](##try_lock) function on the mutex object to try to lock the mutex. See the [try_lock](#try_lock) function for more info. 
